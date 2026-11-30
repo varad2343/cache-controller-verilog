@@ -1,0 +1,32 @@
+name: simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Reference model unit tests
+        run: python -m pytest -q
+
+      - name: Regression (RTL vs. reference model)
+        run: python run.py
+
+      - name: Bug injection (every injected bug must be caught)
+        run: python run.py --mutants
