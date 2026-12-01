@@ -1,5 +1,7 @@
 # 2-Way Set-Associative Write-Back Cache Controller
 
+![cache-controller-verilog technical overview](docs/figure.jpg)
+
 A 2-way set-associative, write-back, write-allocate data cache with LRU
 replacement in Verilog-2001. It is verified against an independent Python
 reference model on directed and random access traces. The checks cover hit and
